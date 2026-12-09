@@ -3,12 +3,63 @@ media:
   output: /img/uploads
 
 content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    filename: "{title}.md"
+    exclude: ["projects.json"]
+    view:
+      fields: [title, status]
+      primary: title
+      sort: date
+      order: desc
+    fields:
+      - name: title
+        label: Name
+        type: string
+      - name: description
+        label: One-line description
+        type: text
+      - name: date
+        label: Date (used for ordering)
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: status
+        label: Status (for example Live, In progress, Archived)
+        type: string
+      - name: featured
+        label: Show on the home page
+        type: boolean
+      - name: draft
+        label: Draft (hidden from the live site)
+        type: boolean
+      - name: stack
+        label: Stack
+        type: string
+        list: true
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label (for example Live site, Source)
+            type: string
+          - name: url
+            label: URL
+            type: string
+      - name: body
+        label: Write-up (optional)
+        type: rich-text
+
   - name: articles
     label: Articles
     type: collection
     path: content/blog
     filename: "{title}.md"
-    exclude: ["blog.11tydata.js", "index.njk"]
+    exclude: ["blog.11tydata.js"]
     view:
       fields: [title, date]
       primary: title
@@ -48,7 +99,7 @@ content:
     type: collection
     path: content/bliki
     filename: "{title}.md"
-    exclude: ["bliki.json", "index.njk"]
+    exclude: ["bliki.json"]
     view:
       fields: [title, date]
       primary: title
@@ -77,7 +128,7 @@ content:
   - name: about
     label: About page
     type: file
-    path: content/about/index.md
+    path: content/about.md
     fields:
       - name: layout
         label: Layout (leave as is)
@@ -113,10 +164,6 @@ content:
         type: text
       - name: notes
         label: Notes (links allowed as HTML)
-        type: string
-        list: true
-      - name: topics
-        label: Topics (tag names)
         type: string
         list: true
 

@@ -23,6 +23,11 @@ export default function(eleventyConfig) {
 		return array.slice(0, n);
 	});
 
+	// Keep only items whose front matter has `featured: true`
+	eleventyConfig.addFilter("featuredOnly", (items) => {
+		return (items || []).filter(item => item.data && item.data.featured);
+	});
+
 	// Return the smallest number argument
 	eleventyConfig.addFilter("min", (...numbers) => {
 		return Math.min.apply(null, numbers);
@@ -34,7 +39,7 @@ export default function(eleventyConfig) {
 	});
 
 	eleventyConfig.addFilter("filterTagList", function filterTagList(tags) {
-		return (tags || []).filter(tag => ["all", "posts"].indexOf(tag) === -1);
+		return (tags || []).filter(tag => ["all", "posts", "bliki", "feedItems", "projects"].indexOf(tag) === -1);
 	});
 
 	eleventyConfig.addFilter("sortAlphabetically", strings =>

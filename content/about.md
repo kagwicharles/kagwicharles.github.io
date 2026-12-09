@@ -3,7 +3,7 @@ layout: layouts/base.njk
 title: About
 eleventyNavigation:
   key: About
-  order: 3
+  order: 5
 ---
 
 # About

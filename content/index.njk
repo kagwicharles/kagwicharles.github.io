@@ -21,6 +21,16 @@ eleventyNavigation:
 	</p>
 </section>
 
+{% set featuredProjects = collections.projects | featuredOnly %}
+{% if featuredProjects.length %}
+<div class="section-head">
+	<h2>Projects</h2>
+	<a href="/projects/">All projects &rarr;</a>
+</div>
+{% set projectlist = featuredProjects %}
+{% include "projectlist.njk" %}
+{% endif %}
+
 <div class="section-head">
 	<h2>Latest articles</h2>
 	<a href="/blog/">All articles &rarr;</a>

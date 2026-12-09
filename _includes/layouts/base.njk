@@ -357,11 +357,12 @@
 				</section>
 				{%- endif %}
 
-				{%- if sidebar.topics and sidebar.topics.length %}
+				{%- set topicTags = collections | getKeys | filterTagList | sortAlphabetically %}
+				{%- if topicTags.length %}
 				<section>
 					<h2>Topics</h2>
 					<ul class="sidebar-tags">
-						{%- for tag in sidebar.topics %}
+						{%- for tag in topicTags %}
 						<li><a class="post-tag" href="/tags/{{ tag | slugify }}/">{{ tag }}</a></li>
 						{%- endfor %}
 					</ul>

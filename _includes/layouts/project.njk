@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+---
+{# Syntax highlighting for any code in the project write-up #}
+<style>{% include "node_modules/prismjs/themes/prism-okaidia.css" %}</style>
+<style>{% include "css/prism-diff.css" %}</style>
+
+<p class="project-back"><a href="/projects/">&larr; All projects</a></p>
+
+<h1>{{ title }}</h1>
+
+{%- if description %}
+<p class="project-lead">{{ description }}</p>
+{%- endif %}
+
+{%- if status or (stack and stack.length) %}
+<p class="project-stack">
+	{%- if status %}<span class="project-status project-status-first">{{ status }}</span>{% endif %}
+	{%- if stack and stack.length %}{{ stack | join(" · ") }}{% endif %}
+</p>
+{%- endif %}
+
+{%- if links and links.length %}
+<p class="project-actions">
+	{%- for link in links %}
+	<a class="button{% if not loop.first %} button-secondary{% endif %}" href="{{ link.url }}" rel="noopener">{{ link.label }} &#8599;</a>
+	{%- endfor %}
+</p>
+{%- endif %}
+
+{{ content | safe }}

@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+title: Projects
+description: Apps and tools I have built, with links to try them or read the code.
+eleventyNavigation:
+  key: Projects
+  order: 2
+---
+<h1>Projects</h1>
+<p>Apps and tools I have built, with links to try them or read the code.</p>
+
+{% if collections.projects.length %}
+{% set projectlist = collections.projects %}
+{% include "projectlist.njk" %}
+{% else %}
+<p>Projects are on the way.</p>
+{% endif %}

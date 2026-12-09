@@ -1,0 +1,23 @@
+<ul class="projectlist">
+{%- for project in projectlist | reverse %}
+	<li class="project">
+		<p class="project-title">
+			<a href="{{ project.url }}">{{ project.data.title }}</a>
+			{%- if project.data.status %}<span class="project-status">{{ project.data.status }}</span>{% endif %}
+		</p>
+		{%- if project.data.description %}
+		<p class="project-desc">{{ project.data.description }}</p>
+		{%- endif %}
+		{%- if project.data.stack and project.data.stack.length %}
+		<p class="project-stack">{{ project.data.stack | join(" · ") }}</p>
+		{%- endif %}
+		{%- if project.data.links and project.data.links.length %}
+		<p class="project-links">
+			{%- for link in project.data.links %}
+			<a href="{{ link.url }}" rel="noopener">{{ link.label }} &#8599;</a>
+			{%- endfor %}
+		</p>
+		{%- endif %}
+	</li>
+{%- endfor %}
+</ul>
