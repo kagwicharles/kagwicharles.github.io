@@ -8,17 +8,30 @@
 	--font-family-monospace:
 		ui-monospace, "SF Mono", Consolas, Menlo, Monaco, "Courier New", monospace;
 
-	--color-text: #1f2937;
-	--color-heading: #111827;
-	--color-muted: #6b7280;
-	--color-rule: #e5e7eb;
-	--color-surface: #f9fafb;
+	/* ---------- PALETTE: edit these values to re-colour the whole site ---------- */
+	--background-color: #fbf9f4;
+	--color-text: #2b2723;
+	--color-heading: #15120f;
+	--color-muted: #6f675d;
+	--color-rule: #e6e0d4;
+	--color-surface: #f3efe6;
 
-	--color-accent: #1d4ed8;
-	--color-accent-dark: #1e3a8a;
-	--color-accent-tint: #eff4ff;
+	--color-accent: #b4451f;
+	--color-accent-dark: #8a3214;
+	--color-accent-tint: #f8ebe3;
 
-	--background-color: #fff;
+	/* Header and footer */
+	--brand-bg: #1c1815;
+	--brand-text: #f6f1e8;
+	--brand-hover: #f2b47c;
+
+	/* Dot grid behind the hero diagram */
+	--dot-color: #d8d0c0;
+	/* ------------------------------------------------------------------------ */
+
+	--brand-text-soft: color-mix(in srgb, var(--brand-text) 82%, transparent);
+	--brand-line: color-mix(in srgb, var(--brand-text) 28%, transparent);
+	--brand-line-soft: color-mix(in srgb, var(--brand-text) 14%, transparent);
 
 	--text-color-link: var(--color-accent);
 	--text-color-link-active: var(--color-accent-dark);
@@ -27,10 +40,10 @@
 	--syntax-tab-size: 2;
 
 	/* Legacy names still used by the starter templates */
-	--color-gray-20: #e5e7eb;
+	--color-gray-20: var(--color-rule);
 	--color-gray-50: #c0c0c0;
-	--color-gray-90: #1f2937;
-	--text-color: #1f2937;
+	--color-gray-90: var(--color-text);
+	--text-color: var(--color-text);
 }
 
 /* Global stylesheet */
