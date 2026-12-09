@@ -4,21 +4,43 @@ eleventyNavigation:
   key: Home
   order: 1
 ---
-<section class="hero">
-	<h1>Software engineering is changing shape.</h1>
-	<p class="hero-lead">
-		Writing code has never been cheaper. AI assistants can draft functions, tests and whole features in minutes, which moves the hard part of the job somewhere else: deciding what to build, how the pieces fit together, and how to keep it running when real users and real money are involved.
-	</p>
-	<p class="hero-lead">
-		My bet is that the next few years reward engineers who can reason about systems, data and trade-offs, not just produce syntax. When generating code is easy, judgement, architecture and reliability become the scarce skills, and reviewing what gets built becomes the real bottleneck.
-	</p>
-	<p class="hero-lead">
-		This site is where I think that through, in longer articles and shorter notes.
-	</p>
-	<p class="hero-actions">
-		<a class="button" href="/blog/">Read the articles</a>
-		<a class="button button-secondary" href="/about/">About me</a>
-	</p>
+<section class="hero-wrap">
+	<div class="hero">
+		<div class="hero-text">
+			<p class="hero-eyebrow">Where software engineering is heading</p>
+			<h1>Code is getting cheap. <span class="hero-accent">Judgement isn&rsquo;t.</span></h1>
+			<p class="hero-lead">
+				AI can draft functions, tests and whole features in minutes. What is left is the part that was always hard: deciding what to build, how the pieces fit together, and keeping it running when real users and real money are involved. That is what I write about here.
+			</p>
+			<p class="hero-actions">
+				<a class="button" href="/blog/">Read the articles</a>
+				<a class="hero-link" href="/projects/">See the projects &rarr;</a>
+			</p>
+		</div>
+		<div class="hero-art" aria-hidden="true">
+			<svg viewBox="0 0 310 250" focusable="false">
+				<defs>
+					<marker id="hero-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+						<path class="arrow-head" d="M0 0L10 5L0 10z"/>
+					</marker>
+				</defs>
+				<line class="edge" x1="110" y1="42" x2="196" y2="42" marker-end="url(#hero-arrow)"/>
+				<line class="edge" x1="245" y1="64" x2="245" y2="106" marker-end="url(#hero-arrow)"/>
+				<line class="edge" x1="245" y1="152" x2="245" y2="192" marker-end="url(#hero-arrow)"/>
+				<line class="edge" x1="190" y1="130" x2="114" y2="130" marker-end="url(#hero-arrow)"/>
+				<rect class="node" x="10" y="20" width="100" height="44"/>
+				<text class="label" x="60" y="47" text-anchor="middle">Client</text>
+				<rect class="node" x="195" y="20" width="100" height="44"/>
+				<text class="label" x="245" y="47" text-anchor="middle">API</text>
+				<rect class="node-key" x="195" y="108" width="100" height="44"/>
+				<text class="label label-key" x="245" y="135" text-anchor="middle">Service</text>
+				<rect class="node" x="10" y="108" width="100" height="44"/>
+				<text class="label" x="60" y="135" text-anchor="middle">Queue</text>
+				<rect class="node" x="195" y="194" width="100" height="44"/>
+				<text class="label" x="245" y="221" text-anchor="middle">Ledger</text>
+			</svg>
+		</div>
+	</div>
 </section>
 
 {% set featuredProjects = collections.projects | featuredOnly %}

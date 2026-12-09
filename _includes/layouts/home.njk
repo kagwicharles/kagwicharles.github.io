@@ -2,25 +2,111 @@
 layout: layouts/base.njk
 ---
 {% css %}
-	.hero {
+	/* Hero: typographic statement + a small system diagram */
+	.hero-wrap {
+		container-type: inline-size;
 		margin: 0 0 2.5rem;
-		padding: 2rem 1.5rem;
-		background: var(--color-accent-tint);
+		border-bottom: 1px solid var(--color-rule);
+	}
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+		gap: 2rem;
+		align-items: center;
+		padding: .5rem 0 2.5rem;
+	}
+	.hero-eyebrow {
+		margin: 0 0 .9em;
+		color: var(--color-accent);
+		font-size: .78rem;
+		font-weight: 700;
+		letter-spacing: .09em;
+		text-transform: uppercase;
 	}
 	.hero h1 {
-		margin: 0 0 .35em;
-		font-size: 2.4em;
+		margin: 0 0 .5em;
+		font-size: clamp(2.1rem, 6cqi, 3.2rem);
+		font-weight: 800;
+		line-height: 1.06;
+		letter-spacing: -0.035em;
+	}
+	.hero-accent {
+		color: var(--color-accent);
 	}
 	.hero-lead {
-		margin: 0 0 1em;
-		font-size: 1.15em;
+		max-width: 36em;
+		margin: 0;
+		font-size: 1.12em;
+		line-height: 1.65;
 	}
 	.hero-actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: .75em;
-		margin: 1.5em 0 0;
+		align-items: center;
+		gap: .75em 1.5em;
+		margin: 1.6em 0 0;
 	}
+	a.hero-link[href],
+	a.hero-link[href]:visited {
+		color: var(--color-accent);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	a.hero-link[href]:hover {
+		color: var(--color-accent-dark);
+		text-decoration: underline;
+	}
+
+	/* Diagram panel: blueprint-style dot grid */
+	.hero-art {
+		padding: 1rem;
+		background-color: var(--color-surface);
+		background-image: radial-gradient(#d1d5db 1.2px, transparent 1.3px);
+		background-size: 16px 16px;
+	}
+	.hero-art svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.hero-art .node {
+		fill: #fff;
+		stroke: var(--color-accent);
+		stroke-width: 2;
+	}
+	.hero-art .node-key {
+		fill: var(--color-accent);
+		stroke: var(--color-accent);
+		stroke-width: 2;
+	}
+	.hero-art .label {
+		fill: var(--color-heading);
+		font-family: var(--font-family);
+		font-size: 14px;
+		font-weight: 600;
+	}
+	.hero-art .label-key {
+		fill: #fff;
+	}
+	.hero-art .edge {
+		stroke: var(--color-accent);
+		stroke-width: 2;
+		fill: none;
+	}
+	.hero-art .arrow-head {
+		fill: var(--color-accent);
+	}
+
+	/* When the column is narrow, drop the diagram and stack */
+	@container (max-width: 34rem) {
+		.hero {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.hero-art {
+			display: none;
+		}
+	}
+
 	.section-head {
 		display: flex;
 		justify-content: space-between;

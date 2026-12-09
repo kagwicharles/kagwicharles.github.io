@@ -147,6 +147,26 @@
 				color: var(--header-hover);
 			}
 
+			/* Feed link: icon only on wide screens, icon + word in the phone menu */
+			header .nav-feed a[href] {
+				display: inline-flex;
+				align-items: center;
+				gap: .45em;
+			}
+			.nav-feed svg {
+				width: 1.05rem;
+				height: 1.05rem;
+				display: block;
+			}
+			.nav-feed .feed-label {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip: rect(0 0 0 0);
+				white-space: nowrap;
+			}
+
 			/* Hamburger menu: pure CSS (hidden checkbox + label), no JavaScript */
 			.nav-check {
 				position: absolute;
@@ -190,6 +210,17 @@
 
 			/* Small screens: show the button, hide the nav until the box is checked */
 			@media (max-width: 42em) {
+				/* Hide the tagline so the menu button sits beside the name */
+				header .tagline {
+					display: none;
+				}
+				.nav-feed .feed-label {
+					position: static;
+					width: auto;
+					height: auto;
+					overflow: visible;
+					clip: auto;
+				}
 				.nav-toggle {
 					display: inline-flex;
 				}
@@ -317,7 +348,11 @@
 				<h2 class="visually-hidden">Top level navigation menu</h2>
 				<ul class="nav">
 				{%- for entry in collections.all | eleventyNavigation %}
+					{%- if entry.url == "/feed/feed.xml" %}
+					<li class="nav-item nav-feed"><a href="{{ entry.url }}" title="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg><span class="feed-label">{{ entry.title }}</span></a></li>
+					{%- else %}
 					<li class="nav-item"><a href="{{ entry.url }}"{% if entry.url == page.url %} aria-current="page"{% endif %}>{{ entry.title }}</a></li>
+					{%- endif %}
 				{%- endfor %}
 				</ul>
 			</nav>
