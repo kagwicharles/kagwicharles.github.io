@@ -1,0 +1,277 @@
+---
+layout: layouts/base.njk
+title: About
+hideSidebar: true
+eleventyNavigation:
+  key: About
+  order: 5
+---
+{% css %}
+	/* About page: staggered reveal on load, a drawn rule, a flowing line */
+	@keyframes about-rise {
+		from { opacity: 0; transform: translateY(16px); }
+		to   { opacity: 1; transform: none; }
+	}
+	@keyframes about-draw {
+		from { transform: scaleX(0); }
+		to   { transform: scaleX(1); }
+	}
+	@keyframes about-wipe {
+		from { clip-path: inset(0 0 100% 0); }
+		to   { clip-path: inset(0 0 0 0); }
+	}
+	@keyframes about-flow {
+		to { background-position: 16px 0; }
+	}
+
+	.about [data-rise] {
+		animation: about-rise .75s cubic-bezier(.2, .7, .2, 1) both;
+		animation-delay: calc(var(--i, 0) * 110ms);
+	}
+
+	.about-head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 14rem;
+		gap: 3rem;
+		align-items: start;
+		padding: .5rem 0 3rem;
+	}
+	.about-text {
+		max-width: 38em;
+	}
+	.about-eyebrow {
+		margin: 0 0 .9em;
+		color: var(--color-accent);
+		font-size: .78rem;
+		font-weight: 700;
+		letter-spacing: .09em;
+		text-transform: uppercase;
+	}
+	.about h1 {
+		margin: 0;
+		font-size: clamp(2rem, 5.2vw, 3.1rem);
+		font-weight: 800;
+		line-height: 1.07;
+		letter-spacing: -0.035em;
+	}
+	.about-rule {
+		display: block;
+		width: 4.5rem;
+		height: 4px;
+		margin: 1.1rem 0 1.5rem;
+		background: var(--color-accent);
+		transform-origin: left center;
+		animation: about-draw .8s .45s cubic-bezier(.2, .7, .2, 1) both;
+	}
+	.about-lead {
+		margin: 0 0 1em;
+		font-size: 1.15em;
+		line-height: 1.65;
+	}
+	.about-photo {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		animation: about-wipe 1.1s .2s cubic-bezier(.2, .7, .2, 1) both;
+	}
+
+	.about-section {
+		padding: 0 0 3rem;
+	}
+	.about-section h2 {
+		margin: 0 0 1.6rem;
+		font-size: 1.3em;
+	}
+
+	/* Three focus areas joined by a dashed line that flows left to right */
+	.focus-grid {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.focus-grid::before {
+		content: "";
+		position: absolute;
+		top: 5px;
+		left: 0;
+		right: 0;
+		height: 2px;
+		background-image: repeating-linear-gradient(90deg, var(--color-accent) 0 8px, transparent 8px 16px);
+		background-size: 16px 2px;
+		animation: about-flow 1.1s linear infinite;
+	}
+	.focus-item {
+		position: relative;
+		margin: 0;
+		padding-top: 2.4rem;
+	}
+	.focus-item::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 12px;
+		height: 12px;
+		background: var(--color-accent);
+	}
+	.focus-num {
+		display: block;
+		margin-bottom: .35em;
+		color: var(--color-accent);
+		font-size: .8rem;
+		font-weight: 700;
+		letter-spacing: .08em;
+	}
+	.focus-item h3 {
+		margin: 0 0 .4em;
+		font-size: 1.2em;
+	}
+	.focus-item p {
+		margin: 0;
+		color: var(--color-muted);
+		line-height: 1.6;
+	}
+
+	/* Where to go next */
+	.about-links {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-bottom: 1px solid var(--color-rule);
+	}
+	.about-links li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: .2em 1.5em;
+		margin: 0;
+		padding: 1em 0;
+		border-top: 1px solid var(--color-rule);
+	}
+	.about-links a[href],
+	.about-links a[href]:visited {
+		color: var(--color-heading);
+		font-size: 1.15em;
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.about-links a[href]::after {
+		content: "\2192";
+		display: inline-block;
+		margin-left: .4em;
+		color: var(--color-accent);
+		transition: transform .2s ease;
+	}
+	.about-links a[href]:hover {
+		color: var(--color-accent);
+	}
+	.about-links a[href]:hover::after {
+		transform: translateX(5px);
+	}
+	.about-links span {
+		color: var(--color-muted);
+		font-size: .95em;
+	}
+
+	.about-contact {
+		max-width: 38em;
+		line-height: 1.7;
+	}
+
+	/* Below the fold: reveal each focus item as it scrolls into view (where supported) */
+	@supports (animation-timeline: view()) {
+		.about .focus-item,
+		.about .about-links li {
+			animation: about-rise linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 55%;
+		}
+	}
+
+	@media (max-width: 44em) {
+		.about-head {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.5rem;
+		}
+		.about-photo {
+			order: -1;
+			width: 9rem;
+		}
+		.focus-grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.5rem;
+		}
+		.focus-grid::before {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.about [data-rise],
+		.about-rule,
+		.about-photo,
+		.focus-grid::before,
+		.about .focus-item,
+		.about .about-links li {
+			animation: none !important;
+		}
+		.about-links a[href]::after {
+			transition: none;
+		}
+	}
+{% endcss %}
+
+<div class="about">
+	<div class="about-head">
+		<div class="about-text">
+			<p class="about-eyebrow" data-rise style="--i:0">{{ about.eyebrow }}</p>
+			<h1 data-rise style="--i:1">{{ about.headline }}</h1>
+			<span class="about-rule"></span>
+			{%- for paragraph in about.intro %}
+			<p class="about-lead" data-rise style="--i:{{ loop.index + 2 }}">{{ paragraph }}</p>
+			{%- endfor %}
+		</div>
+		{%- if metadata.avatar %}
+		<img eleventy:ignore class="about-photo" src="{{ metadata.avatar }}" alt="Photo of {{ metadata.author.name }}" width="413" height="531">
+		{%- endif %}
+	</div>
+
+	<div class="about-section">
+		<h2 data-ha-exclude>{{ about.focus_title }}</h2>
+		<ol class="focus-grid">
+			{%- for item in about.focus %}
+			<li class="focus-item">
+				<span class="focus-num">{{ "0" ~ loop.index }}</span>
+				<h3 data-ha-exclude>{{ item.title }}</h3>
+				<p>{{ item.text }}</p>
+			</li>
+			{%- endfor %}
+		</ol>
+	</div>
+
+	<div class="about-section">
+		<h2 data-ha-exclude>Where to start</h2>
+		<ul class="about-links">
+			<li><a href="/blog/">Articles</a><span>Longer pieces, written once an idea has settled.</span></li>
+			<li><a href="/projects/">Projects</a><span>Apps and tools I have built.</span></li>
+			<li><a href="/bliki/">Bliki</a><span>Short notes that I keep updating.</span></li>
+		</ul>
+	</div>
+
+	<div class="about-section">
+		<h2 data-ha-exclude>Say hello</h2>
+		<p class="about-contact">
+			The best way to reach me is <a href="mailto:{{ metadata.author.email }}">{{ metadata.author.email }}</a>.
+			You can also find me on
+			{%- for social in metadata.socials %}
+			<a href="{{ social.url }}" rel="me noopener">{{ social.name }}</a>{% if loop.index < metadata.socials.length - 1 %}, {% elif loop.index == metadata.socials.length - 1 %} and {% else %}{% endif %}
+			{%- endfor %}.
+		</p>
+	</div>
+</div>

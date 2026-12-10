@@ -128,6 +128,75 @@ content:
   - name: about
     label: About page
     type: file
+    path: _data/about.json
+    format: json
+    fields:
+      - name: eyebrow
+        label: Small label above the headline
+        type: string
+      - name: headline
+        label: Headline
+        type: string
+      - name: intro
+        label: Intro paragraphs
+        type: text
+        list: true
+      - name: focus_title
+        label: Heading for the three focus areas
+        type: string
+      - name: focus
+        label: Focus areas (three works best)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: text
+            label: Description
+            type: text
+
+  - name: sidebarNote
+        label: Sidebar note
+        type: text
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: bliki
+    label: Bliki
+    type: collection
+    path: content/bliki
+    filename: "{title}.md"
+    exclude: ["bliki.json"]
+    view:
+      fields: [title, date]
+      primary: title
+      sort: date
+      order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: date
+        label: Date
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: about
+    label: About page
+    type: file
     path: content/about.md
     fields:
       - name: layout

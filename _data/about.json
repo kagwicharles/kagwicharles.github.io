@@ -1,0 +1,23 @@
+{
+	"eyebrow": "About",
+	"headline": "Software that keeps working when money is on the line.",
+	"intro": [
+		"I'm Theuri Kagwi, a software engineer based in Nairobi, working mostly in fintech.",
+		"This site is where I write about what I'm learning: software architecture, data pipelines, and building reliable systems that handle money."
+	],
+	"focus_title": "What I think about",
+	"focus": [
+		{
+			"title": "Architecture",
+			"text": "How the pieces of a system fit together, and the trade-offs behind each choice."
+		},
+		{
+			"title": "Applications",
+			"text": "Building apps people actually use: the code, the product decisions, and the details that make them feel right."
+		},
+		{
+			"title": "Reliability",
+			"text": "Designing for failure: retries, idempotency, and knowing what happened when something breaks."
+		}
+	]
+}

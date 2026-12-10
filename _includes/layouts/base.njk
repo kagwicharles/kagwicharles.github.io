@@ -100,9 +100,58 @@
 			/* Header: flat colour, no border. Hover only changes text colour. */
 			header {
 				position: relative;
-				padding: .9em 1em;
+				padding: 1.1em 1em 1.5em;
 				background: var(--brand-bg);
 				border-bottom: 0;
+			}
+
+			/* Wave decoration: faint still lines behind the menu + a wavy bottom edge */
+			.header-waves {
+				position: absolute;
+				inset: 0;
+				overflow: hidden;
+				pointer-events: none;
+				z-index: 0;
+			}
+			.header-waves svg {
+				position: absolute;
+				left: 0;
+				width: 200%;
+				display: block;
+			}
+			.header-waves .wave {
+				top: 0;
+				height: min(100%, 110px);
+				transition: opacity .25s ease;
+			}
+			/* While the phone menu is open, fade the waves out so the links stay clear */
+			header:has(.nav-check:checked) .wave {
+				opacity: 0;
+			}
+			.header-waves .wave path {
+				fill: none;
+				stroke: var(--brand-text);
+				stroke-width: 1.5;
+				vector-effect: non-scaling-stroke;
+			}
+			.header-waves .wave-1 path { stroke-opacity: .22; }
+			.header-waves .wave-2 { top: 8%; }
+			.header-waves .wave-2 path { stroke-opacity: .14; }
+			.header-waves .wave-3 path { fill: var(--brand-text); fill-opacity: .07; stroke: none; }
+			.header-waves .wave-edge {
+				bottom: -1px;
+				height: 16px;
+			}
+			.header-waves .wave-edge path {
+				fill: var(--background-color);
+			}
+
+			/* Keep the real header content above the waves */
+			header .brand,
+			header nav,
+			header .nav-toggle {
+				position: relative;
+				z-index: 1;
 			}
 			header .home-link,
 			header .home-link:link:not(:hover),
@@ -255,8 +304,8 @@
 				flex-grow: 1;
 			}
 			.avatar {
-				width: 40px;
-				height: 40px;
+				width: 46px;
+				height: 46px;
 				flex-shrink: 0;
 				object-fit: cover;
 			}
@@ -316,9 +365,15 @@
 		<a href="#main" id="skip-link" class="visually-hidden">Skip to main content</a>
 
 		<header>
+			<div class="header-waves" aria-hidden="true">
+				<svg class="wave wave-3" viewBox="0 0 1200 100" preserveAspectRatio="none" focusable="false"><path d="M0 62 C75 42 225 82 300 62 C375 42 525 82 600 62 C675 42 825 82 900 62 C975 42 1125 82 1200 62 V100 H0 Z"/></svg>
+				<svg class="wave wave-1" viewBox="0 0 1200 100" preserveAspectRatio="none" focusable="false"><path d="M0 52 C50 28 150 76 200 52 C250 28 350 76 400 52 C450 28 550 76 600 52 C650 28 750 76 800 52 C850 28 950 76 1000 52 C1050 28 1150 76 1200 52"/></svg>
+				<svg class="wave wave-2" viewBox="0 0 1200 100" preserveAspectRatio="none" focusable="false"><path d="M0 48 C75 31 225 65 300 48 C375 31 525 65 600 48 C675 31 825 65 900 48 C975 31 1125 65 1200 48"/></svg>
+				<svg class="wave-edge" viewBox="0 0 1200 16" preserveAspectRatio="none" focusable="false"><path d="M0 16 V8 C50 3 150 13 200 8 C250 3 350 13 400 8 C450 3 550 13 600 8 C650 3 750 13 800 8 C850 3 950 13 1000 8 C1050 3 1150 13 1200 8 V16 Z"/></svg>
+			</div>
 			<div class="brand">
 				{%- if metadata.avatar %}
-				<img eleventy:ignore class="avatar" src="{{ metadata.avatar }}" alt="Photo of {{ metadata.author.name }}" width="40" height="40">
+				<img eleventy:ignore class="avatar" src="{{ metadata.avatar }}" alt="Photo of {{ metadata.author.name }}" width="46" height="46">
 				{%- endif %}
 				<a href="/" class="home-link">
 					{{ metadata.title }}
